@@ -5,7 +5,6 @@
 - High power was unreliable with the boards close together, and disturbed USB and probably Bluetooth nearby.
 - 145.550 MHz did not work between the two test boards, 144.800 MHz did. The reason is not known.
 - Interoperability with other AX.25 equipment over the air is untested.
-- Two real phones have not yet exchanged messages with the current firmware.
 
 **By design**
 - Everything is in RAM. A reboot of a node loses queued messages; closing the app loses the chat history.

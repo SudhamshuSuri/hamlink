@@ -32,11 +32,12 @@ To repeat 1.3: build `test/tools/wav_tool.cpp` with `src/common/*.cpp`, then `wa
 | 2.9 | `scripts/ble_bench_test.py` with firmware 0.3.0 | **Not run** (needs transmission switched off); 2.2 is from 0.1.0 |
 | 2.10 | Operator sent messages to everyone from the app, 2026-12-30 | First refused below 3.4 V (`RF_TX_ERROR`). At 3.41 V at least three were transmitted (0.7–0.8 s each) and reported `SENT`. No receiver was listening: signal and reception are **not proven**. Frequency to be added from the station log |
 | 2.11 | Two boards, firmware 0.3.0, audio level 12/1000, 2026-12-30 | **Failed**: both transmitted, neither decoded a frame (0 good frames on both). Level raised to 740/1000 in 0.3.1; see 2.12 |
-| 2.12 | Two boards, firmware 0.3.2, 144.800 MHz, low power, side by side, 2026-12-31: `scripts/two_node_test.py --transmit 5`, a computer plays both phones over BLE | **Passed 22/22** (10 to everybody, 10 direct up to DELIVERED, 2 status requests). The run before it: 22 of 26, all losses from node A, whose battery was low. Not yet repeated with the Android app or at a distance |
+| 2.12 | Two boards, firmware 0.3.2, 144.800 MHz, low power, side by side, 2026-12-31: `scripts/two_node_test.py --transmit 5`, a computer plays both phones over BLE | **Passed 22/22** (10 to everybody, 10 direct up to DELIVERED, 2 status requests). The run before it: 22 of 26, all losses from node A, whose battery was low. Not yet repeated at a distance |
+| 2.13 | Two phones with the Android app, one board each, by 2026-12-31 | **Passed**, reported by the operator. Message counts, versions, power and distance were not recorded |
 
 ## 3. RF tests between two boards
 
-2.12 covers 3.5 and 3.6 and part of 3.7. The other tests have not been recorded.
+2.12 covers 3.5 and 3.6, and 2.12 and 2.13 cover part of 3.7. The other tests have not been recorded.
 
 Needs two boards with antennas and charged batteries, and the conditions in `README.md`. Do them in this order, on low
 power, a few metres apart at most. Write date, frequency, power and result into the station log and this table.

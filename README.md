@@ -33,8 +33,7 @@ Working prototype. Last tested on 2026-12-31 with firmware 0.3.2.
 | What | State |
 | --- | --- |
 | Two boards over the air, side by side, low power | 22 of 22 checks passed, with a computer acting as both phones. The run before it passed 22 of 26 |
-| Android app with one board | Connects, sends, shows status and settings |
-| Android app on two phones, end to end | Not tested yet with the current firmware |
+| Android app on two phones, end to end | Works, tested by the operator |
 | Range | Not measured |
 | High power | Unreliable with the boards close together |
 | Other packet radio equipment | Audio files checked against Dire Wolf, not tested over the air |
