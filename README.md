@@ -46,9 +46,14 @@ Details are in the [test plan](docs/TEST_PLAN.md) and the [known limitations](do
 - Two LILYGO T-TWR Rev2.1 boards, **VHF version**, each with an antenna and a charged battery
 - Two Android phones, Android 8 or newer
 - An amateur radio licence that covers this use, for the operator at each end
-- To build: `arduino-cli` with the esp32 core 3.3.13, JDK 17 or newer, and the Android SDK
 
-## Quick start
+## Get started
+
+**[Setup guide](docs/SETUP.md)**: install the ready-made app and firmware, enter your callsign, and send your first
+message. No programming needed. The files are on the
+[releases page](https://github.com/SudhamshuSuri/hamlink/releases).
+
+## Build it yourself
 
 ```bash
 # Firmware: without a port, the script only lists the connected boards
@@ -58,17 +63,13 @@ scripts/flash.sh /dev/ttyACM0
 export JAVA_HOME=/path/to/jdk ANDROID_HOME=$HOME/Android/Sdk
 scripts/build_android.sh
 adb install -r android-app/app/build/outputs/apk/debug/app-debug.apk
+
+# Files for a release, built from a clean copy without your private settings
+scripts/build_release.sh
 ```
 
-Then, for each phone and board:
-
-1. Connect the antenna and the battery, then switch the board on.
-2. Open the app (**TWR Messenger**) and connect to the `TWR-XXXX` name shown on the board's display.
-3. In Settings, enter a callsign and a frequency you may use, and allow transmission. Press the PTT button on the board to
-   confirm. Every board needs its own callsign or SSID, and all boards need the same frequency.
-4. Send a message to Everyone, then one to the other callsign.
-
-Full instructions: [Build and flash](docs/BUILD_AND_FLASH.md) and the [two-phone demo](docs/DEMO_CHECKLIST.md).
+You need `arduino-cli` with the esp32 core 3.3.13, JDK 17 or newer, and the Android SDK. Details:
+[Build and flash](docs/BUILD_AND_FLASH.md).
 
 ## Before you transmit
 
@@ -102,6 +103,7 @@ scripts/two_node_test.py     # two real boards. This transmits: read the notes i
 
 ## Documentation
 
+- [Setup guide](docs/SETUP.md) and [two-phone demo](docs/DEMO_CHECKLIST.md)
 - [Architecture](docs/ARCHITECTURE.md)
 - [Radio protocol](docs/RADIO_PROTOCOL.md) and [Bluetooth protocol](docs/BLE_PROTOCOL.md)
 - [State machines](docs/STATE_MACHINES.md)
@@ -110,4 +112,6 @@ scripts/two_node_test.py     # two real boards. This transmits: read the notes i
 
 ## Licence
 
-[MIT](LICENSE). The libraries in `third_party/` keep their own licences, also MIT.
+[MIT](LICENSE). The libraries in `third_party/` keep their own licences, also MIT. The
+ready-made firmware also contains the Arduino core for ESP32 (LGPL 2.1), NimBLE-Arduino (Apache 2.0), ArduinoJson (MIT)
+and U8g2 (BSD).

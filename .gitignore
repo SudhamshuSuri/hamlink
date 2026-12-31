@@ -4,6 +4,7 @@ firmware/TWRMessenger/private_config.h
 firmware/backups/
 firmware/build/
 firmware/TWRMessenger/build/
+dist/
 third_party/arduino/
 __pycache__/
 .venv/

@@ -19,6 +19,8 @@ fi
 ARDUINO_DIRECTORIES_USER="$ROOT/third_party/arduino" arduino-cli compile \
     --fqbn "$FQBN" --warnings default \
     --library "$ROOT/third_party/LilyGo_TWR_Library" --library "$ROOT/third_party/XPowersLib" \
+    --build-property "compiler.c.extra_flags=-ffile-prefix-map=$HOME=~" \
+    --build-property "compiler.cpp.extra_flags=-ffile-prefix-map=$HOME=~" \
     --build-path "$ROOT/firmware/build/work" --output-dir "$ROOT/firmware/build/image" \
     "$ROOT/firmware/TWRMessenger"
 echo "Image: $ROOT/firmware/build/image/TWRMessenger.ino.bin"
