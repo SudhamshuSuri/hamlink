@@ -1,0 +1,9 @@
+# Station details, never commit
+firmware/TWRMessenger/private_config.h
+# May contain data of the board owner
+firmware/backups/
+firmware/build/
+firmware/TWRMessenger/build/
+third_party/arduino/
+__pycache__/
+.venv/
